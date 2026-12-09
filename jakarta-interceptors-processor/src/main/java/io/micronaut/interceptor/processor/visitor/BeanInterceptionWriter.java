@@ -489,8 +489,10 @@ final class BeanInterceptionWriter {
         if (overridesObjectMethod(method)) {
             // the methods of Object are not business methods, and overriding one does not make it a method of
             // the class the way an ordinary declaration would. Class level advice reaches every method Micronaut
-            // is able to override, so one of these is marked rather than passed over
-            if (!method.isPrivate()) {
+            // is able to override, so one of these is marked rather than passed over. Nothing else reaches it: a
+            // class whose methods alone are bound leaves it alone, where marking it would have Micronaut advise it,
+            // and refuse it where it is final
+            if (classDeclares && !method.isPrivate()) {
                 method.annotate(JakartaInterception.class, builder -> builder.member(JakartaInterception.EXCLUDED, true));
             }
             return;

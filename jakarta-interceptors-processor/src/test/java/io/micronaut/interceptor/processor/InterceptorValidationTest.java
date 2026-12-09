@@ -222,6 +222,9 @@ class InterceptorValidationTest {
             }
             """);
         assertTrue(error.contains("declares no interceptor method"), error);
+        // every kind of interceptor method is named, the one around a timeout included
+        assertTrue(error.contains("@AroundInvoke, @AroundTimeout, @AroundConstruct, @PostConstruct or @PreDestroy"),
+            error);
     }
 
     @Test

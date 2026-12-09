@@ -442,7 +442,9 @@ abstract sealed class AbstractInvocationContext implements MicronautInvocationCo
             Object value = replacement[i];
             if (i < arguments.length && !isAssignable(arguments[i], value)) {
                 throw new IllegalArgumentException("Parameter [" + arguments[i].getName() + "] of " + description()
-                    + " is of type " + arguments[i].getType().getName() + " and cannot be set to " + value);
+                    + " is of type " + arguments[i].getType().getName() + " and cannot be set to "
+                    // the type of the value, not the value: what it says of itself belongs in no exception message
+                    + (value == null ? "null" : "a value of type " + value.getClass().getName()));
             }
         }
         System.arraycopy(replacement, 0, current, 0, replacement.length);

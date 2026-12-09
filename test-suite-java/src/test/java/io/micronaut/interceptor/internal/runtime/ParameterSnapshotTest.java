@@ -24,6 +24,9 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ParameterSnapshotTest {
 
@@ -53,5 +56,42 @@ class ParameterSnapshotTest {
         assertEquals(42, supplied[0]);
         assertArrayEquals(new Object[]{"replacement"}, current);
         assertArrayEquals(new Object[]{"replacement"}, invocation.getParameters());
+    }
+
+    /**
+     * A parameter refused for its type is reported by the type of the value rather than by the value itself: the
+     * value may be anything the application has, its text included, and what it says of itself belongs in no
+     * exception message.
+     */
+    @Test
+    @SuppressWarnings("unchecked")
+    void aRefusedParameterIsReportedByTheTypeOfTheValue() {
+        Object[] current = {"original"};
+        MethodInvocationContext<Object, Object> micronaut = (MethodInvocationContext<Object, Object>) Proxy.newProxyInstance(
+            getClass().getClassLoader(), new Class<?>[]{MethodInvocationContext.class}, (proxy, method, arguments) -> {
+                return switch (method.getName()) {
+                    case "getParameterValues" -> current;
+                    case "isSuspend" -> false;
+                    case "getArguments" -> new Argument<?>[]{Argument.of(String.class, "value")};
+                    case "getMethodName" -> "work";
+                    case "getDeclaringType" -> Object.class;
+                    default -> throw new UnsupportedOperationException(method.getName());
+                };
+            });
+        BusinessMethodInvocationContext invocation = new BusinessMethodInvocationContext(micronaut, List.of(), List.of(), null, null);
+
+        IllegalArgumentException refused = assertThrows(IllegalArgumentException.class,
+            () -> invocation.setParameters(new Object[]{new Secret()}));
+
+        assertFalse(refused.getMessage().contains("s3cr3t"), refused.getMessage());
+        assertTrue(refused.getMessage().contains(Secret.class.getName()), refused.getMessage());
+        assertArrayEquals(new Object[]{"original"}, current);
+    }
+
+    private static final class Secret {
+        @Override
+        public String toString() {
+            return "s3cr3t";
+        }
     }
 }

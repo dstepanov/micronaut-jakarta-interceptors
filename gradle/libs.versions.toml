@@ -5,8 +5,8 @@ managed-jakarta-annotation = "3.0.0"
 micronaut = "5.3.0-SNAPSHOT"
 
 junit = "5.14.4"
-jakarta-cdi = "4.1.0"
-cdi-tck = "5.0.0-M1"
+jakarta-cdi = "5.0.0"
+cdi-tck = "5.0.0"
 testng = "7.10.2"
 
 errorprone-gradle-plugin = "5.1.0"
@@ -33,10 +33,10 @@ gradle-errorprone-no-reflection = { module = "io.micronaut.errorprone:micronaut-
 gradle-graalvm-native = { module = "org.graalvm.buildtools:native-gradle-plugin", version.ref = "graalvm-buildtools" }
 
 # the @Nonbinding annotation the Interceptors specification borrows from Jakarta Contexts and Dependency Injection
-jakarta-cdi-api = { module = 'jakarta.enterprise:jakarta.enterprise.cdi-api', version.ref = 'jakarta-cdi' }
+jakarta-cdi-api = { module = 'jakarta.cdi:jakarta.cdi-api', version.ref = 'jakarta-cdi' }
 
 # the interceptor scenarios of the Jakarta Contexts and Dependency Injection technology compatibility kit
-cdi-tck-core = { module = 'jakarta.enterprise:cdi-tck-core-impl', version.ref = 'cdi-tck' }
+cdi-tck-core = { module = 'jakarta.cdi:jakarta.cdi-tck-core-impl', version.ref = 'cdi-tck' }
 # the assertion helpers of the kit's own ActionSequence, which its scenarios record their invocations with
 testng = { module = 'org.testng:testng', version.ref = 'testng' }
 

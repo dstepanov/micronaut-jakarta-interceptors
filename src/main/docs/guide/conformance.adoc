@@ -12,7 +12,7 @@ Neither can be run against this module, and the reason is not the runtime they n
 Micronaut has a dependency injection container of its own and implements none of that.
 
 What can be run are the interceptor tests with their container access adapted. The
-`org.jboss.cdi.tck.interceptors.tests` package of `jakarta.enterprise:cdi-tck-core-impl` carries the scenarios of the
+`org.jboss.cdi.tck.interceptors.tests` package of `jakarta.cdi:jakarta.cdi-tck-core-impl` carries the scenarios of the
 Interceptors specification - the beans, the interceptor classes and the binding annotations its own authors wrote -
 and they are ordinary Jakarta Interceptors code. The `cdi-tck-interceptors` module fetches those sources from Maven
 Central at build time and compiles them with this module's annotation processor. It then runs the kit's own compiled

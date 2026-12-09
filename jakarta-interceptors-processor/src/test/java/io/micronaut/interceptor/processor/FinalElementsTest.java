@@ -259,4 +259,32 @@ class FinalElementsTest {
             }
             """));
     }
+
+    /**
+     * An override of a method of {@code Object} is no business method, and only class level interception reaches
+     * one: a class whose methods alone are bound leaves it alone, and so does Micronaut's proxy. It was marked as
+     * excluded from the interception all the same, which had Micronaut advise it, and refuse it where it is final.
+     */
+    @Test
+    void anOverrideOfAnObjectMethodIsLeftAloneWhereOnlyMethodsAreBound() throws Exception {
+        assertEquals(List.of("work"), proxiedMethods("""
+            @Singleton
+            public class Subject {
+                @Guarded
+                public String work() {
+                    return "done";
+                }
+
+                @Override
+                public String toString() {
+                    return "subject";
+                }
+
+                @Override
+                public final int hashCode() {
+                    return 1;
+                }
+            }
+            """));
+    }
 }

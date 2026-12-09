@@ -129,8 +129,8 @@ public final class JakartaInterceptorVisitor implements TypeElementVisitor<Objec
         boolean isInterceptorClass = InterceptorClassScanner.isInterceptorClass(element, model);
         if (isInterceptorClass && !model.intercepts()) {
             throw new ProcessingException(element, "The interceptor class [" + element.getName() + "] declares no "
-                + "interceptor method. An interceptor class declares at least one of @AroundInvoke, @AroundConstruct, "
-                + "@PostConstruct or @PreDestroy, each accepting a single InvocationContext");
+                + "interceptor method. An interceptor class declares at least one of @AroundInvoke, @AroundTimeout, "
+                + "@AroundConstruct, @PostConstruct or @PreDestroy, each accepting a single InvocationContext");
         }
         if (model.intercepts()) {
             InterceptorMethodWriter.declareInterceptorMethods(model, declaredAsABean, isInterceptorClass);
